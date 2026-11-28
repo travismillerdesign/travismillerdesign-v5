@@ -93,6 +93,7 @@ e.g. `{ controls: true, autoplay: false }`.
 | [docs/QUICKSTART.md](docs/QUICKSTART.md) | Step-by-step for common updates (new project, images, videos, deploy) |
 | [docs/VIDEO_WORKFLOW.md](docs/VIDEO_WORKFLOW.md) | Adding / re-encoding videos |
 | [docs/TESTING.md](docs/TESTING.md) | Test suites and asset validation |
+| [docs/IMAGE_REEXPORT.md](docs/IMAGE_REEXPORT.md) | Target sizes for re-exporting images at 2× (retina) |
 | [docs/DECISIONS.md](docs/DECISIONS.md) | Why things are built the way they are |
 | [AGENTS.md](AGENTS.md) | Instructions for AI coding agents (Claude, Gemini/Antigravity, Codex, Cursor) |
 
