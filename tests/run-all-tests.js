@@ -14,7 +14,8 @@ console.log('='.repeat(60) + '\n');
 const tests = [
     { name: 'Asset Validator Tests', file: 'asset-validator.test.js' },
     { name: 'Shortcode Tests', file: 'shortcodes.test.js' },
-    { name: 'PostCSS dvh Fallback Tests', file: 'postcss-dvh.test.js' }
+    { name: 'PostCSS dvh Fallback Tests', file: 'postcss-dvh.test.js' },
+    { name: 'Build Reporter Tests', file: 'build-reporter.test.js' },
 ];
 
 let currentTest = 0;

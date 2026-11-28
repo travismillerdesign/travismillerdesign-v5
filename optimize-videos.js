@@ -7,10 +7,14 @@
 //
 // What It Does:
 // 1. Scans _src/assets/ recursively for .mp4 video files
-// 2. Extracts first frame as poster image (for <video poster> attribute)
+// 2. Extracts a frame (at 0.5s) as poster image (for <video poster> attribute)
 // 3. Generates optimized poster images (WebP + JPEG)
 // 4. Converts MP4 to WebM format (VP9 codec, ~30-50% smaller file size)
 // 5. Outputs to _site/assets/ maintaining folder structure
+//
+// Skips WebM conversion when a pre-generated .webm already exists in _src/assets/
+// (the normal case — see preprocess-videos.js). If FFmpeg is missing (e.g. Vercel),
+// exits 0 with a warning and the committed files are used as-is.
 //
 // Video Format Strategy:
 // - WebM (VP9): Modern format, superior compression, supported by 95% of browsers

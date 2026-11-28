@@ -1,13 +1,12 @@
 # Video Workflow
 
-This project optimizes videos during the build process, but gracefully handles environments without FFmpeg (like Vercel).
+Optimized videos (WebM + WebP poster) are generated **locally** with `npm run preprocess:videos` and committed to Git. Vercel has no FFmpeg, so it relies on those committed files.
 
 ## How It Works
 
 1. **Source videos** (`.mp4`) live in `_src/assets/`
-2. **During build**, videos are optimized to `.webm` + `.webp` posters (if FFmpeg is available)
-3. If FFmpeg is **not available** (e.g., on Vercel), the build continues with warnings and copies MP4s only
-4. For production deployments, **run the build locally first** to generate optimized files, then commit and deploy
+2. **`npm run preprocess:videos`** writes a `.webm` and a `.webp` poster next to each MP4 — commit all three
+3. **During `npm run build`**, Eleventy copies MP4/WebM/WebP to `_site/`. `optimize:videos` also runs, but skips work that's already done and only warns if FFmpeg is missing (e.g. on Vercel)
 
 ## Adding or Updating Videos
 
@@ -26,7 +25,7 @@ npm run preprocess:videos
 
 This will:
 - Convert each `.mp4` to `.webm` (VP9 codec, ~30-50% smaller)
-- Generate `.webp` poster images (first frame at 0.5s)
+- Generate `.webp` poster images (frame at 0.5s)
 - Place optimized files in `_src/assets/` alongside your MP4s
 - Skip files that are already optimized
 
@@ -73,9 +72,7 @@ This means:
 
 ## File Sizes
 
-Pre-optimized videos are committed to Git. Current stats:
-- 27 videos total
-- WebM files save ~30-50% vs MP4
+Pre-optimized videos are committed to Git. WebM files are typically ~30-50% smaller than the MP4.
 
 ## Troubleshooting
 
@@ -102,10 +99,10 @@ Delete the `.webm` and `.webp` files, then run `npm run preprocess:videos` again
 ## Commands Reference
 
 ```bash
-# Build site (includes video optimization if FFmpeg available)
+# Build site (video step is skipped with a warning if FFmpeg is missing)
 npm run build
 
-# Manually pre-optimize videos in _src/assets/ (optional)
+# Pre-optimize videos in _src/assets/ (required when videos change)
 npm run preprocess:videos
 
 # Development server (no video optimization)

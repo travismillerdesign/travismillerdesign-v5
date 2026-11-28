@@ -83,7 +83,7 @@ This document records key architectural and technical decisions for this project
 **Decision:** Use vanilla JavaScript modules, no build bundler
 
 **Reasoning:**
-- Modern browsers support ES modules natively
+- Scripts are small, independent files loaded with plain `<script>` tags in `base.html`
 - Site has minimal JavaScript (page transitions, animations)
 - No dependencies to bundle - just P5.js loaded from CDN
 - Simpler build pipeline with fewer tools to maintain
@@ -120,6 +120,21 @@ This document records key architectural and technical decisions for this project
 - Warns on unused vars but doesn't block development
 
 **Date:** 2025-12-14
+
+---
+
+## Why AGENTS.md as the single source of agent instructions?
+
+**Decision:** Keep all AI-agent guidance in `AGENTS.md`; `CLAUDE.md` and `GEMINI.md` are thin pointers to it
+
+**Reasoning:**
+- The project is worked on with more than one AI tool (Claude Code, Gemini in Antigravity, others)
+- `AGENTS.md` is the cross-tool convention; Antigravity, Codex, Cursor and others read it natively
+- Claude Code reads `CLAUDE.md`, which imports `AGENTS.md` via `@AGENTS.md`
+- One file means instructions can't drift out of sync between tools
+- Shared Claude permissions live in `.claude/settings.json`; personal `*.local.json` files are gitignored
+
+**Date:** 2026-11-28
 
 ---
 

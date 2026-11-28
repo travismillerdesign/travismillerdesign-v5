@@ -2,28 +2,28 @@
 //
 // Main Sass Entry Point
 //
-// This file is compiled to project.css by the Sass compiler.
-// It imports all Sass modules in the correct order.
+// Compiled by Sass, then post-processed by PostCSS (see postcss.config.js).
+// Loads all Sass modules in cascade order.
 //
-// Compilation Command:
-//   sass _src/styles/project.scss _src/styles/project.css --style=compressed
+// Compilation (see package.json scripts):
+//   npm run compile:scss             → dev build
+//   npm run compile:scss:production  → minified (cssnano), used by `npm run build`
+//   npm run watch:scss               → recompiles on change (Sass only, no PostCSS)
 //
-// Architecture:
-//   1. Resets: Normalize browser defaults
-//   2. Utilities: Helper classes and mixins
-//   3. Settings: Variables (colors, spacing, typography, breakpoints)
-//   4. Core: Base element styles (html, body, headings, links)
-//   5. Components: Reusable UI components (cards, buttons, navigation)
+// Load order:
+//   1. Reset: modern-normalize
+//   2. Utilities: helper mixins/classes
+//   3. Settings: variables (colors, fonts, breakpoints, spacing, motion, z-index)
+//   4. Core: base element styles (html, body, headings, links)
+//   5. Components: UI blocks (header, footer, nav, worklist, case study, content, media)
 //
-// Sass Features Used:
-//   - @use: Modern module system (replaces @import)
-//   - Nesting: Scoped selectors
-//   - Variables: $color-primary, $unit-lg, etc.
-//   - Mixins: @include respond-to(medium) for breakpoints
-//   - Functions: color.adjust() for color manipulation
+// Conventions:
+//   - @use / @forward module system (not @import)
+//   - Breakpoints: @include breakpoint-up($bp_sm) / breakpoint-down($bp_sm)
+//   - Spacing: $unit-sm, $unit-md, $unit-lg
 //
 // Output:
-//   _site/styles/project.css (compressed, minified)
+//   _site/styles/project.css
 
 // ========================================
 // 1. CORE SETTINGS AND RESETS

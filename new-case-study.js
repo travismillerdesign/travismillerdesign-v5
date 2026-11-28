@@ -129,10 +129,10 @@ Referenced images:
 - hero-image.jpg (featured image in overview)
 - image-1.jpg (example content image)
 
-Run optimization after adding assets:
+Images (JPG/PNG/GIF) are optimized automatically at build time.
+After adding or changing MP4 videos, generate WebM + posters and commit them:
 \`\`\`bash
-npm run optimize:images
-npm run optimize:videos
+npm run preprocess:videos
 \`\`\`
 `;
 
