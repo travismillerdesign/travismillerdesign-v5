@@ -110,8 +110,9 @@ description: ${description}
 
 </section>
 
-<!-- Footer -->
-{% include 'footer.html' %}
+<!-- Selected work (cards from _src/_data/projects.js; hides this page's own card) -->
+{% set excludePage = '${slug}' %}
+{% include 'worklist.html' %}
 `;
 
 // Create assets directory
@@ -146,5 +147,6 @@ console.log(`  📁 ${assetsPath}/\n`);
 console.log('Next steps:');
 console.log('  1. Add images to', assetsPath);
 console.log('  2. Edit', htmlPath);
-console.log('  3. Run "npm run serve" to preview');
-console.log('  4. Run "npm run optimize:images" before committing\n');
+console.log('  3. Add a card for it to _src/_data/projects.js (home page + "Selected work")');
+console.log('  4. Run "npm run serve" to preview');
+console.log('  5. If you added MP4s, run "npm run preprocess:videos" and commit the output\n');

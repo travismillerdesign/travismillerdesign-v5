@@ -109,7 +109,7 @@ This automatically creates:
 
 1. Add images to `_src/assets/my-new-project/`
 2. Edit the HTML file to customize content
-3. Add the project to the homepage (`_src/index.html`) **and** the case-study footer list (`_src/_includes/worklist.html`)
+3. Add the project card to `_src/_data/projects.js` (shows on the homepage and in the case-study "Selected work" list)
 4. Run `npm run serve` to preview
 
 ### ✅ Adding Images to a Project
@@ -183,9 +183,11 @@ This automatically creates:
 
 ### ✅ Updating the Project Lists
 
-**Files (keep both in sync):**
-- Homepage grid: `_src/index.html`
-- "Selected work" list at the bottom of each case study: `_src/_includes/worklist.html`
+**File:** `_src/_data/projects.js`
+
+One entry per project. It drives both the homepage cards and the "Selected work" list at the
+bottom of each case study. Each entry has separate `home` and `worklist` copy, since the two
+places use different descriptions. Reorder entries to reorder the cards.
 
 **Edit and save** - changes will auto-reload.
 
@@ -393,7 +395,7 @@ npm run serve:verbose  # Debug mode (shows details)
 ### Key Files
 ```
 _src/index.html                   # Homepage
-_src/_includes/worklist.html      # Project list shown on case study pages
+_src/_data/projects.js            # Project cards (homepage + case study pages)
 _src/work/[project].html          # Individual case studies
 _src/_includes/base.html          # Site-wide template
 _src/styles/project.scss          # Main CSS entry point
@@ -426,7 +428,7 @@ description: "SEO description of the project"
 4. Create `_src/assets/new-project/` folder
 5. Add images/videos to assets folder
 6. Edit `new-project.html` with your content
-7. Add project card to `_src/index.html` and `_src/_includes/worklist.html`
+7. Add the project card to `_src/_data/projects.js`
 8. Check in browser (auto-reloads)
 9. `git add .`
 10. `git commit -m "Add new project"`

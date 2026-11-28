@@ -48,6 +48,7 @@ npm run serve         # http://localhost:8080 (also reachable from your phone on
 
 ```
 _src/
+├── _data/         projects.js — project cards shared by the home page and case studies
 ├── _includes/     base.html layout, nav, footer, worklist, shortcodes.js
 ├── work/          Case study pages
 ├── assets/        Images & videos by project (favicon/ is copied to the site root)

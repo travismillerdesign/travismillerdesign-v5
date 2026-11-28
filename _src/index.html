@@ -27,77 +27,37 @@ description: Product designer combining systems thinking, visual craft, and code
 </header>
 
 <!-- Case Studies Section -->
+<!-- Cards come from _src/_data/projects.js (shared with _includes/worklist.html) -->
 <section class="worklist theme-dark">
     <div class="sectionLabel">
         <p class="uppercase semibold">Case Studies</p>
     </div>
 
-    <a class="workitem" href="/work/leia">
+    {% for project in projects %}{% if project.group == 'caseStudy' %}
+    <a class="workitem" href="/work/{{ project.slug }}">
         <div class="flex-container">
             <div class="featured-image column-2">
-                {% responsiveImage "/assets/leia/leia_wallpaper_gradients.jpg", "Leia art direction", "fillImage" %}
+                {% responsiveImage project.image, project.home.alt, "fillImage" %}
             </div>
-            <div class="featured-card theme-leia column">
+            <div class="featured-card theme-{{ project.theme }}">
                 <div class="title">
-                    <h3>Leia 3D<br>Design System</h3>
+                    <h3>{{ project.home.title | safe }}</h3>
                 </div>
-                <p class="large">Building foundational design infrastructure for the world's first AI powered 3D Lightfield tablet.</p>
+                <p class="large">{{ project.home.description }}</p>
+                {% if project.home.stats %}
                 <ul class="statList">
-                    <li>0<span class="halfspace left">→</span>1 design system for 3D displays</li>
-                    <li>10+ apps shipped for product launch</li>
-                    <li>75% faster design-to-development</li>
-                    <li>50+ designers and engineers adopted</li>
+                    {% for stat in project.home.stats %}
+                    <li>{{ stat | safe }}</li>
+                    {% endfor %}
                 </ul>
-                <div class="button-bottomRight">
-                    <span class="button" href="/work/leia">View project</span>
-                </div>
-            </div>
-        </div>
-    </a>
-
-    <a class="workitem" href="/work/apple">
-        <div class="flex-container">
-            <div class="featured-image column-2">
-                {% responsiveImage "/assets/apple/apple_component.png", "apple.com UI component screenshot", "fillImage" %}
-            </div>
-            <div class="featured-card theme-apple">
-                <div class="title">
-                    <h3>Apple</h3>
-                </div>
-                <p class="large">Architecting scalable design systems infrastructure for apple.com</p>
-                <ul class="statList">
-                    <li>20+ Product teams supported</li>
-                    <li>Millions of daily visitors served</li>
-                </ul>
-                <div class="button-bottomRight">
-                    <span class="button" href="/work/apple">View project</span>
-                </div>
-            </div>
-        </div>
-    </a>
-
-    <a class="workitem" href="/work/google-beam">
-        <div class="flex-container">
-            <div class="featured-image column-2">
-                {% responsiveImage "/assets/google/google_beam_overview.jpg", "Google Beam", "fillImage" %}
-            </div>
-            <div class="featured-card theme-beam">
-                <div class="title">
-                    <h3>Google<br>Beam</h3>
-                </div>
-                <p class="large">Design for 3D video communication through high-fidelity prototyping.</p>
-                <ul class="statList">
-                    <li>0<span class="halfspace left">–</span></span>1 Natural scale design system</li>
-                    <li>Cross-functional Workflow tooling</li>
-                    <li>Multiple Product pivots supported</li>
-                    <li>On-time Early access delivery</li>
-                </ul>
+                {% endif %}
                 <div class="button-bottomRight">
                     <span class="button">View project</span>
                 </div>
             </div>
         </div>
     </a>
+    {% endif %}{% endfor %}
 
 </section>
 
@@ -108,41 +68,24 @@ description: Product designer combining systems thinking, visual craft, and code
     </div>
 
     <div class="worklist-small">
-        <a class="workitem" href="/work/motion">
+        {% for project in projects %}{% if project.group == 'collection' %}
+        <a class="workitem" href="/work/{{ project.slug }}">
             <div class="flex-container">
                 <div class="featured-image">
-                    {% responsiveImage "/assets/motion/scotiabank_arena_logo_animation.gif", "Scotiabank Arena motion logo", "fillImage" %}
+                    {% responsiveImage project.image, project.home.alt, "fillImage" %}
                 </div>
-                <div class="featured-card theme-motion">
+                <div class="featured-card theme-{{ project.theme }}">
                     <div class="title">
-                        <h3>Motion design frameworks</h3>
+                        <h3>{{ project.home.title | safe }}</h3>
                     </div>
-                    <p class="large">
-                        Motion graphics systems and brand campaigns for mediums ranging from mobile campaigns to stadium graphics.
-                    </p>
-                    <div class="button-bottomRight">
-                        <span class="button" href="/work/motion">View project</span>
-                    </div>
-                </div>
-            </div>
-        </a>
-
-        <a class="workitem" href="/work/branding">
-            <div class="flex-container">
-                <div class="featured-image">
-                    {% responsiveImage "/assets/brand/vesca/vesca_packaging_retail_2.jpg", "Vesca packaging", "fillImage" %}
-                </div>
-                <div class="featured-card theme-brand">
-                    <div class="title">
-                        <h3>Brand identity systems</h3>
-                    </div>
-                    <p class="large">Brand identity, packaging, and art direction for consumer beauty brands</p>
+                    <p class="large">{{ project.home.description }}</p>
                     <div class="button-bottomRight">
                         <span class="button">View project</span>
                     </div>
                 </div>
             </div>
         </a>
+        {% endif %}{% endfor %}
     </div>
 </section>
 

@@ -45,6 +45,7 @@ styles, or build scripts, also run `npm run build` and confirm it exits 0.
 
 ```
 _src/                    Eleventy input
+├── _data/               projects.js — project cards for the home page + "Selected work" list
 ├── _includes/           base.html (layout), nav, footer, worklist, section-explorations, shortcodes.js
 ├── work/                Case study pages (one .html per project)
 ├── assets/<project>/    Images & videos, by project; favicon/ is copied to the site root
@@ -126,10 +127,11 @@ Some older files are inconsistent; match the surrounding file rather than reform
 1. `npm run new:case-study my-project "Project Title" "Short description"`
    → creates `_src/work/my-project.html` and `_src/assets/my-project/`
 2. Add images (JPG/PNG/GIF) to the assets folder; add MP4s and run `npm run preprocess:videos`.
-3. Add the project to **both** project lists — they're maintained separately:
-   - `_src/index.html` (home page grid)
-   - `_src/_includes/worklist.html` ("Selected work" footer on every case study; uses
-     `excludePage` to hide the current page)
+3. Add one entry to `_src/_data/projects.js`. It feeds both the home page cards
+   (`_src/index.html`) and the "Selected work" list on every case study
+   (`_src/_includes/worklist.html`). Order in the file = display order.
+4. In the new page, keep `{% set excludePage = '<slug>' %}` before `{% include 'worklist.html' %}`
+   so the page's own card is hidden.
 
 **Change site-wide markup** → `_src/_includes/base.html` (head, meta, script tags), `nav.html`,
 `footer.html`.
