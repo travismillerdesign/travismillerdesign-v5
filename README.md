@@ -17,8 +17,7 @@ Requires Node.js 18+ and npm. FFmpeg is only needed if you add or change videos.
 ```bash
 git clone https://github.com/travismillerdesign/travismillerdesign-v5.git
 cd travismillerdesign-v5
-npm install
-bash setup-hooks.sh   # one-time: installs the pre-commit hook (runs npm test)
+npm install           # also enables the pre-commit hook (runs npm test before each commit)
 npm run serve         # http://localhost:8080 (also reachable from your phone on the same network)
 ```
 

@@ -1,7 +1,7 @@
 # Testing & Validation
 
 Tests are plain Node.js scripts (no test framework) in `tests/`. They run on every commit via the
-pre-commit hook once it's installed (`bash setup-hooks.sh`).
+pre-commit hook, which `npm install` enables automatically (fallback: `bash setup-hooks.sh`).
 
 ## Running tests
 

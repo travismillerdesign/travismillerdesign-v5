@@ -62,7 +62,7 @@ npm run serve:full      # Alias of `serve`
 npm run serve:verbose   # Dev server with detailed logging
 ```
 
-**First time setup:** Run `bash setup-hooks.sh` to enable pre-commit testing.
+**Pre-commit testing** is enabled automatically by `npm install`. If it isn't running, use `bash setup-hooks.sh`.
 
 **Note:** See [DECISIONS.md](DECISIONS.md) for explanations of architectural choices.
 
