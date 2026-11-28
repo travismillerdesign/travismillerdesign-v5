@@ -107,5 +107,5 @@ whichever dimension the crop is constrained by), rounded up to the nearest 10px.
 Notes:
 - `vesca_packaging_retail_2.jpg` needs ~5000px only on 2560px screens, on Design + Code: there the
   "Selected work" list has five cards, so the last one spans the whole row.
-- Phones (≤540px) get an automatically generated 1080px version that is always 2× there, so these
+- Phones (≤433px) get an automatically generated 1300px version that is always 3× there, so these
   targets come from tablet and desktop sizes.

@@ -72,7 +72,7 @@ npm run build
 │              validate:assets
 ├── NODE_ENV=production eleventy        → _site/ (HTML minified by a transform in .eleventy.js)
 ├── minify:js                           → minifies _site/scripts/**/*.js (terser)
-├── optimize:images                     → JPG/PNG → WebP (+ -1080w variants) in _site/assets
+├── optimize:images                     → JPG/PNG → WebP (+ -1300w phone variants) in _site/assets
 └── optimize:videos                     → posters + WebM in _site, skipping any already in _src
                                           (no-op with a warning if FFmpeg is missing, e.g. on Vercel)
 ```
@@ -115,11 +115,12 @@ Some older files are inconsistent; match the surrounding file rather than reform
   ```
   `lazyVideo` defaults to `autoplay loop muted playsinline`, no controls; the 4th arg is an
   **object** of overrides.
-- `responsiveImage` outputs a `<picture>`: on screens ≤540px wide it serves the `-1080w` file
-  (only if the original is wider than 1080px); everywhere else the original. That keeps every image
-  at 2x or better whenever the original has the pixels, and never upscales. GIFs output a plain
+- `responsiveImage` outputs a `<picture>`: on phones (≤433px wide) it serves the `-1300w` file
+  (only if the original is wider than 1300px), which is ≥3x there; everywhere else the original.
+  Images get the most pixels the original has, never upscaled. `PHONE_WIDTH` is defined in both
+  `optimize-images.js` and `shortcodes.js` — keep them in sync. GIFs output a plain
   `<img>`. Pass `{ cropped: true }` as a 4th argument to always serve the original.
-- **Layout guard:** the 1080w file is declared with an x-density of 1080/originalWidth so its
+- **Layout guard:** the 1300w file is declared with an x-density of 1300/originalWidth so its
   natural size equals the original's. Many flex rows here size items from their images' natural
   size. Do **not** switch to `w` descriptors + `sizes`, add `sizes="auto"`, or add `width`/`height`
   attributes — each of those changes page layout. Tests in `tests/shortcodes.test.js` guard this.

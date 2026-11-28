@@ -63,7 +63,7 @@ docs/              Guides and decision log
 ## Build pipeline
 
 `npm run build` runs, in order: production Sass compile → asset validation → Eleventy (with HTML
-minification) → JS minification → image optimization (WebP + `-1080w` variants) → video optimization.
+minification) → JS minification → image optimization (WebP + `-1300w` phone variants) → video optimization.
 
 Vercel has no FFmpeg, so WebM videos and their WebP posters are generated locally with `npm run preprocess:videos` and
 committed. See [docs/VIDEO_WORKFLOW.md](docs/VIDEO_WORKFLOW.md).
@@ -77,7 +77,7 @@ Use these for all project media instead of raw `<img>` / `<video>`:
 {% lazyVideo "/assets/motion/clip.mp4", "Aria label", "optional-class" %}
 ```
 
-`responsiveImage` → `<picture>` with WebP + original fallback. Phones (≤540px) get the 1080px
+`responsiveImage` → `<picture>` with WebP + original fallback. Phones (≤433px) get a 1300px
 version, everything else the original, so images are retina-sharp whenever the original has the
 pixels, never upscaled, and layout is identical either way (GIFs → plain `<img>`).
 `lazyVideo` → `<video>` with WebM + MP4 sources loaded on scroll via `video-lazy-loading.js`;
