@@ -48,6 +48,9 @@ module.exports = function (eleventyConfig) {
     //   src: Path to source image (e.g., "/assets/apple/image.jpg")
     //   alt: Alt text for accessibility
     //   className: Optional CSS class name
+    //   options:   Optional object. { cropped: true } always serves the original file. Use it when
+    //              object-fit: cover crops a wide image into a narrow/tall box — browsers pick
+    //              srcset files by width only, so they'd otherwise choose the too-small 1080w file.
     //
     // Output:
     //   <picture>
@@ -68,7 +71,7 @@ module.exports = function (eleventyConfig) {
     // Special Cases:
     //   - GIFs: Return plain <img> tag (GIFs don't optimize well)
     //   - PNGs: Preserve PNG format for transparency
-    eleventyConfig.addShortcode('responsiveImage', function (src, alt, className = '') {
+    eleventyConfig.addShortcode('responsiveImage', function (src, alt, className = '', options = {}) {
         // Validate input parameters
         if (!src) {
             console.error('❌ Error: responsiveImage shortcode called with empty src');
@@ -133,7 +136,7 @@ module.exports = function (eleventyConfig) {
             const full = `/${nameWithoutExt}${fileExt}`;
             if (!dims) return full;
             const candidates = [];
-            if (dims.width > 1080) candidates.push(`/${nameWithoutExt}-1080w${fileExt} 1080w`);
+            if (dims.width > 1080 && !options.cropped) candidates.push(`/${nameWithoutExt}-1080w${fileExt} 1080w`);
             candidates.push(`${full} ${dims.width}w`);
             return candidates.join(', ');
         };

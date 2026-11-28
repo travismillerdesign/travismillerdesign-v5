@@ -322,6 +322,18 @@ try {
     failed++;
 }
 
+// Test 24: responsiveImage - { cropped: true } always serves the original
+try {
+    const result = responsiveImage('/assets/brand/vesca/vesca_packaging_retail_2.jpg', 'Test', 'fillImage', { cropped: true });
+    assert(!result.includes('-1080w'), 'Cropped images should not offer the 1080w file');
+    assert(result.includes('vesca_packaging_retail_2.webp 2400w'), 'Original with its width');
+    console.log('✓ Test 24: responsiveImage - cropped option');
+    passed++;
+} catch (err) {
+    console.error('✗ Test 24 failed:', err.message);
+    failed++;
+}
+
 // Summary
 console.log('='.repeat(60));
 console.log(`\n📊 Test Results: ${passed} passed, ${failed} failed`);

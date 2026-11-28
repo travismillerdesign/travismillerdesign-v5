@@ -120,6 +120,8 @@ Some older files are inconsistent; match the surrounding file rather than reform
   `sizes="auto, 100vw"`, so browsers pick the smallest file that's still sharp on that screen
   (2x on retina when the original allows). Originals are never upscaled. GIFs output a plain
   `<img>`. Dimensions are read from `_src/` at build time (`image-size`).
+  Pass `{ cropped: true }` as a 4th argument when `object-fit: cover` crops a wide image into a
+  narrow/tall box — browsers choose by width only and would otherwise pick the 1080w file.
 
 ---
 
