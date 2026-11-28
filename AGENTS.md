@@ -14,7 +14,7 @@ Static portfolio site for Travis Miller (product / design systems designer). Cas
 Google Beam, Leia, plus branding, motion, and design + code explorations.
 
 - **Live:** https://travismillerdesign.com
-- **Stack:** Eleventy v3 · Nunjucks · Sass (ITCSS) · PostCSS · vanilla JS · p5.js (CDN)
+- **Stack:** Eleventy v3 · Nunjucks · Sass (ITCSS) · PostCSS · vanilla JS (no runtime dependencies)
 - **Hosting:** Vercel, auto-deploys from `main`
 - **Node:** 18+ (Eleventy v3 requirement)
 

@@ -180,11 +180,6 @@ class PageTransitions {
         const event = new CustomEvent('page:loaded');
         document.dispatchEvent(event);
 
-        // Re-run any case study animations if they exist
-        if (window.initializeCaseStudyAnimations) {
-            window.initializeCaseStudyAnimations();
-        }
-
         // Re-run case study navigation if it exists
         if (window.initializeCaseStudyNavigation) {
             window.initializeCaseStudyNavigation();

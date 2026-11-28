@@ -5,8 +5,8 @@ Apple, Google Beam, Leia, plus branding, motion, and design + code explorations.
 
 **Live:** https://travismillerdesign.com
 
-A static site built with Eleventy, with p5.js animated backgrounds, optimized images and videos,
-and page transitions. No frontend framework, no bundler.
+A static site built with Eleventy, with optimized images and videos, scroll animations, and page
+transitions. No frontend framework, no bundler.
 
 ---
 
@@ -39,7 +39,7 @@ npm run serve         # http://localhost:8080 (also reachable from your phone on
 - **Eleventy v3** with Nunjucks templates (`.html` files)
 - **Sass** (ITCSS: settings → utilities → core → components) + **PostCSS** (autoprefixer, cssnano,
   custom `dvh`/`svh`/`lvh` fallback plugin)
-- **Vanilla JS** loaded as plain `<script>` tags; **p5.js** 1.7 from CDN
+- **Vanilla JS** loaded as plain `<script>` tags — no runtime dependencies
 - **@11ty/eleventy-img** for image optimization, **fluent-ffmpeg** for video
 - **Vercel** hosting — pushes to `main` deploy automatically (~2 min)
 
@@ -52,7 +52,7 @@ _src/
 ├── work/          Case study pages
 ├── assets/        Images & videos by project (favicon/ is copied to the site root)
 ├── fonts/         PP Mori
-├── scripts/       Browser JS (transitions, lazy video, scroll/image animations, p5 sketches)
+├── scripts/       Browser JS (page transitions, lazy video, scroll/image animations, keyboard nav)
 ├── styles/        Sass — entry point project.scss
 └── index.html     Home page
 _site/             Build output (gitignored)

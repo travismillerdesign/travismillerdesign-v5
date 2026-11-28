@@ -85,7 +85,7 @@ This document records key architectural and technical decisions for this project
 **Reasoning:**
 - Scripts are small, independent files loaded with plain `<script>` tags in `base.html`
 - Site has minimal JavaScript (page transitions, animations)
-- No dependencies to bundle - just P5.js loaded from CDN
+- No runtime dependencies to bundle
 - Simpler build pipeline with fewer tools to maintain
 - Faster development iteration without bundler compilation
 
@@ -133,6 +133,20 @@ This document records key architectural and technical decisions for this project
 - Claude Code reads `CLAUDE.md`, which imports `AGENTS.md` via `@AGENTS.md`
 - One file means instructions can't drift out of sync between tools
 - Shared Claude permissions live in `.claude/settings.json`; personal `*.local.json` files are gitignored
+
+**Date:** 2026-11-28
+
+---
+
+## Why were the p5.js sketches removed?
+
+**Decision:** Remove p5.js, `p5-mobile-optimizer.js`, `case-study-animations.js` and `case-study.scss`
+
+**Reasoning:**
+- They powered animated backgrounds on a design-systems case study page that no longer exists
+- No current page had a sketch canvas, but every page still downloaded p5.js (~1 MB) and ~117 KB of sketch code
+- Removing them speeds up every page with no visual change
+- Everything is in git history (last present in commit b69e7f4) if sketches come back
 
 **Date:** 2026-11-28
 
