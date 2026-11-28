@@ -77,8 +77,9 @@ Use these for all project media instead of raw `<img>` / `<video>`:
 {% lazyVideo "/assets/motion/clip.mp4", "Aria label", "optional-class" %}
 ```
 
-`responsiveImage` → `<picture>` with WebP + original fallback, serving the 1080px version below
-1080px viewports (GIFs → plain `<img>`).
+`responsiveImage` → `<picture>` with WebP + original fallback. The browser picks between the 1080px
+version and the original based on display size and screen density, so images stay sharp on retina
+screens without ever being upscaled (GIFs → plain `<img>`).
 `lazyVideo` → `<video>` with WebM + MP4 sources loaded on scroll via `video-lazy-loading.js`;
 defaults to autoplay / loop / muted / playsinline. Override with an object as the 4th argument,
 e.g. `{ controls: true, autoplay: false }`.

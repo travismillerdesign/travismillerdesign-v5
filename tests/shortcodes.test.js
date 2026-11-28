@@ -247,7 +247,7 @@ try {
 try {
     const result = responsiveImage('/assets/test.jpg', 'Test');
     const sourceCount = (result.match(/<source/g) || []).length;
-    assert.strictEqual(sourceCount, 4, 'Should have 4 source elements (mobile + desktop, WebP + fallback)');
+    assert.strictEqual(sourceCount, 2, 'Should have 2 source elements (WebP + fallback)');
     console.log('✓ Test 18: responsiveImage - multiple source formats');
     passed++;
 } catch (err) {
@@ -280,29 +280,45 @@ try {
     failed++;
 }
 
-// Test 21: responsiveImage - mobile (1080w) sources
+// Test 21: responsiveImage - width-descriptor srcset from the real original (wider than 1080px)
 try {
-    const result = responsiveImage('/assets/test.jpg', 'Test');
-    const media = 'media="(max-width: 1079px)"';
-    assert(result.includes(`${media} srcset="/assets/test-1080w.webp" type="image/webp"`), 'Mobile WebP source');
-    assert(result.includes(`${media} srcset="/assets/test-1080w.jpg" type="image/jpeg"`), 'Mobile JPG source');
-    assert(result.indexOf('-1080w') < result.indexOf('srcset="/assets/test.webp"'), 'Mobile sources must come first');
-    assert(result.includes('src="/assets/test.jpg"'), '<img> fallback should be full size');
-    console.log('✓ Test 21: responsiveImage - mobile sources');
+    // Uses a real asset so the shortcode can read the original's pixel width
+    const result = responsiveImage('/assets/brand/vesca/vesca_packaging_retail_2.jpg', 'Test');
+    const base = '/assets/brand/vesca/vesca_packaging_retail_2';
+    assert(result.includes(`srcset="${base}-1080w.webp 1080w, ${base}.webp 2400w"`), 'WebP srcset with 1080w + original width');
+    assert(result.includes(`srcset="${base}-1080w.jpg 1080w, ${base}.jpg 2400w"`), 'JPG srcset with 1080w + original width');
+    assert(result.includes('sizes="auto, 100vw"'), 'Should include sizes');
+    assert(result.includes(`src="${base}.jpg"`), '<img> fallback should be full size');
+    assert(!result.includes('media='), 'No viewport media queries');
+    console.log('✓ Test 21: responsiveImage - width-descriptor srcset');
     passed++;
 } catch (err) {
     console.error('✗ Test 21 failed:', err.message);
     failed++;
 }
 
-// Test 22: responsiveImage - PNG mobile sources keep PNG
+// Test 22: responsiveImage - original narrower than 1080px gets no 1080w candidate (never upscale)
 try {
-    const result = responsiveImage('/assets/test.png', 'Test');
-    assert(result.includes('srcset="/assets/test-1080w.png" type="image/png"'), 'Mobile PNG source');
-    console.log('✓ Test 22: responsiveImage - PNG mobile sources');
+    const result = responsiveImage('/assets/google/google_beam_overview.jpg', 'Test');
+    assert(!result.includes('-1080w'), 'Should not offer a 1080w file for a 1006px original');
+    assert(result.includes('srcset="/assets/google/google_beam_overview.webp 1006w"'), 'Only the original, with its width');
+    console.log('✓ Test 22: responsiveImage - no upscaled candidate');
     passed++;
 } catch (err) {
     console.error('✗ Test 22 failed:', err.message);
+    failed++;
+}
+
+// Test 23: responsiveImage - unknown dimensions fall back to a plain srcset (no sizes)
+try {
+    const result = responsiveImage('/assets/test.png', 'Test');
+    assert(result.includes('srcset="/assets/test.webp" type="image/webp"'), 'Plain WebP srcset');
+    assert(result.includes('srcset="/assets/test.png" type="image/png"'), 'Plain PNG srcset');
+    assert(!result.includes('sizes='), 'No sizes without known width');
+    console.log('✓ Test 23: responsiveImage - unknown dimensions fallback');
+    passed++;
+} catch (err) {
+    console.error('✗ Test 23 failed:', err.message);
     failed++;
 }
 
