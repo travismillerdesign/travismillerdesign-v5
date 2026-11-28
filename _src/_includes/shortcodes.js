@@ -48,23 +48,21 @@ module.exports = function (eleventyConfig) {
     //   src: Path to source image (e.g., "/assets/apple/image.jpg")
     //   alt: Alt text for accessibility
     //   className: Optional CSS class name
-    //   options:   Optional object. { cropped: true } always serves the original file. Use it when
-    //              object-fit: cover crops a wide image into a narrow/tall box — browsers pick
-    //              srcset files by width only, so they'd otherwise choose the too-small 1080w file.
+    //   options:   Optional object. { cropped: true } always serves the original file (skips the
+    //              1080w file on small screens) for images cropped hard by object-fit: cover.
     //
-    // Output:
+    // Output (original 1920px wide):
     //   <picture>
-    //     <source srcset="/assets/image-1080w.webp 1080w, /assets/image.webp 2400w"
-    //             sizes="100vw" type="image/webp">
-    //     <source srcset="/assets/image-1080w.jpg 1080w, /assets/image.jpg 2400w"
-    //             sizes="100vw" type="image/jpeg">
-    //     <img src="/assets/image.jpg" alt="..." loading="lazy" sizes="100vw" />
+    //     <source media="(max-width: 540px)" srcset="/assets/image-1080w.webp 0.5625x" type="image/webp">
+    //     <source media="(max-width: 540px)" srcset="/assets/image-1080w.jpg 0.5625x" type="image/jpeg">
+    //     <source srcset="/assets/image.webp" type="image/webp">
+    //     <source srcset="/assets/image.jpg" type="image/jpeg">
+    //     <img src="/assets/image.jpg" alt="..." loading="lazy" />
     //   </picture>
     //
     // Browser Behavior:
-    //   - Picks the smallest candidate that covers displayed width × device pixel ratio, so
-    //     retina screens get 2x+ pixels whenever the original is large enough
-    //   - The original's width (read from _src/) is the largest candidate — never upscaled
+    //   - Every image renders at 2x or better whenever the original has the pixels; originals are
+    //     never upscaled. Layout is identical to serving the original file (see comments below).
     //   - Modern browsers use WebP (30% smaller); older browsers fall back to JPG/PNG
     //   - loading="lazy" defers loading until image approaches viewport
     //
@@ -125,34 +123,35 @@ module.exports = function (eleventyConfig) {
         const outputExt = ext.toLowerCase() === '.png' ? '.png' : '.jpg';
         const mimeType = `image/${outputExt === '.png' ? 'png' : 'jpeg'}`;
 
-        // Original pixel width (from the source file) lets the browser pick the right candidate
+        // Original pixel size (read from the source file in _src/)
         const dims = getImageDimensions(cleanSrc);
-
-        // srcset candidates: the 1080w file (only when the original is wider) + the original.
-        // With width descriptors, the browser picks the smallest file that still covers
-        // (displayed CSS width × device pixel ratio) — so retina screens get retina pixels
-        // when the original has them, and nothing is ever upscaled beyond the original.
-        const srcsetFor = (fileExt) => {
-            const full = `/${nameWithoutExt}${fileExt}`;
-            if (!dims) return full;
-            const candidates = [];
-            if (dims.width > 1080 && !options.cropped) candidates.push(`/${nameWithoutExt}-1080w${fileExt} 1080w`);
-            candidates.push(`${full} ${dims.width}w`);
-            return candidates.join(', ');
-        };
-
-        // sizes="100vw": the browser assumes the image may be as wide as the viewport, so it always
-        // errs on the side of sharpness. Do NOT use sizes="auto" — browsers then lay the image out
-        // at a 300x150 placeholder size (contain-intrinsic-size), which collapses any image whose
-        // height comes from its aspect ratio and changes the page layout.
-        const sizesAttr = dims ? ' sizes="100vw"' : '';
+        const desktopWebp = `/${nameWithoutExt}.webp`;
         const desktopImg = `/${nameWithoutExt}${outputExt}`;
 
-        // Browser uses the first <source> whose type it supports (WebP first)
+        // Small screens get the 1080px file when the original is wider than that.
+        //
+        // Sharpness: at ≤540px viewport width no image can render wider than 540 CSS px, so a
+        // 1080px file is always ≥2x. Wider screens get the original, which is never upscaled.
+        //
+        // Layout: the 1080w file is declared with density 1080/originalWidth (e.g. "0.5625x"), so
+        // the browser computes the same natural size as the original file. Flex rows on this site
+        // size items from their images' natural size, so this keeps every layout pixel-identical.
+        // Do NOT switch to w-descriptors + sizes (natural size then depends on the chosen file and
+        // `sizes`, which shifts flex rows) or sizes="auto" (browsers lay the image out at 300x150).
+        const mobileMedia = '(max-width: 540px)';
+        const useMobile = dims && dims.width > 1080 && !options.cropped;
+        const mobileDensity = useMobile ? +(1080 / dims.width).toFixed(4) : 0;
+        const mobileSources = useMobile
+            ? `<source media="${mobileMedia}" srcset="/${nameWithoutExt}-1080w.webp ${mobileDensity}x" type="image/webp">
+            <source media="${mobileMedia}" srcset="/${nameWithoutExt}-1080w${outputExt} ${mobileDensity}x" type="${mimeType}">
+            `
+            : '';
+
+        // Browser uses the first <source> whose media + type match (top to bottom)
         return `<picture>
-            <source srcset="${srcsetFor('.webp')}"${sizesAttr} type="image/webp">
-            <source srcset="${srcsetFor(outputExt)}"${sizesAttr} type="${mimeType}">
-            <img class="${className}" src="${desktopImg}" alt="${alt}" loading="lazy"${sizesAttr} />
+            ${mobileSources}<source srcset="${desktopWebp}" type="image/webp">
+            <source srcset="${desktopImg}" type="${mimeType}">
+            <img class="${className}" src="${desktopImg}" alt="${alt}" loading="lazy" />
         </picture>`;
     });
 

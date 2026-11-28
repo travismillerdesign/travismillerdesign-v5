@@ -280,31 +280,32 @@ try {
     failed++;
 }
 
-// Test 21: responsiveImage - width-descriptor srcset from the real original (wider than 1080px)
+// Test 21: responsiveImage - small-screen 1080w sources with layout-preserving density
 try {
-    // Uses a real asset so the shortcode can read the original's pixel width
+    // Uses a real asset (2400px wide) so the shortcode can read the original's pixel width
     const result = responsiveImage('/assets/brand/vesca/vesca_packaging_retail_2.jpg', 'Test');
     const base = '/assets/brand/vesca/vesca_packaging_retail_2';
-    assert(result.includes(`srcset="${base}-1080w.webp 1080w, ${base}.webp 2400w"`), 'WebP srcset with 1080w + original width');
-    assert(result.includes(`srcset="${base}-1080w.jpg 1080w, ${base}.jpg 2400w"`), 'JPG srcset with 1080w + original width');
-    assert(result.includes('sizes="100vw"'), 'Should include sizes');
-    // sizes="auto" makes browsers lay the image out at 300x150 (contain-intrinsic-size), which
-    // collapses images whose height comes from their aspect ratio. Never use it here.
-    assert(!result.includes('auto'), 'Must not use sizes="auto" (changes layout)');
-    assert(result.includes(`src="${base}.jpg"`), '<img> fallback should be full size');
-    assert(!result.includes('media='), 'No viewport media queries');
-    console.log('✓ Test 21: responsiveImage - width-descriptor srcset');
+    const media = 'media="(max-width: 540px)"';
+    assert(result.includes(`${media} srcset="${base}-1080w.webp 0.45x" type="image/webp"`), 'Mobile WebP at 1080/2400 density');
+    assert(result.includes(`${media} srcset="${base}-1080w.jpg 0.45x" type="image/jpeg"`), 'Mobile JPG at 1080/2400 density');
+    assert(result.includes(`<source srcset="${base}.webp" type="image/webp">`), 'Full-size WebP for everything else');
+    assert(result.includes(`src="${base}.jpg"`), '<img> fallback is the original');
+    // These change layout on this site — guard against reintroducing them
+    assert(!result.includes('sizes='), 'No sizes attribute');
+    assert(!/ \d+w[",]/.test(result), 'No w-descriptors');
+    assert(!/<img[^>]* width=/.test(result), 'No width attribute');
+    console.log('✓ Test 21: responsiveImage - small-screen sources');
     passed++;
 } catch (err) {
     console.error('✗ Test 21 failed:', err.message);
     failed++;
 }
 
-// Test 22: responsiveImage - original narrower than 1080px gets no 1080w candidate (never upscale)
+// Test 22: responsiveImage - original ≤1080px wide gets no 1080w source (never upscale)
 try {
     const result = responsiveImage('/assets/google/google_beam_overview.jpg', 'Test');
     assert(!result.includes('-1080w'), 'Should not offer a 1080w file for a 1006px original');
-    assert(result.includes('srcset="/assets/google/google_beam_overview.webp 1006w"'), 'Only the original, with its width');
+    assert.strictEqual((result.match(/<source/g) || []).length, 2, 'Only WebP + JPG originals');
     console.log('✓ Test 22: responsiveImage - no upscaled candidate');
     passed++;
 } catch (err) {
@@ -312,12 +313,12 @@ try {
     failed++;
 }
 
-// Test 23: responsiveImage - unknown dimensions fall back to a plain srcset (no sizes)
+// Test 23: responsiveImage - unknown dimensions fall back to the originals only
 try {
     const result = responsiveImage('/assets/test.png', 'Test');
     assert(result.includes('srcset="/assets/test.webp" type="image/webp"'), 'Plain WebP srcset');
     assert(result.includes('srcset="/assets/test.png" type="image/png"'), 'Plain PNG srcset');
-    assert(!result.includes('sizes='), 'No sizes without known width');
+    assert(!result.includes('-1080w'), 'No 1080w without known width');
     console.log('✓ Test 23: responsiveImage - unknown dimensions fallback');
     passed++;
 } catch (err) {
@@ -329,7 +330,6 @@ try {
 try {
     const result = responsiveImage('/assets/brand/vesca/vesca_packaging_retail_2.jpg', 'Test', 'fillImage', { cropped: true });
     assert(!result.includes('-1080w'), 'Cropped images should not offer the 1080w file');
-    assert(result.includes('vesca_packaging_retail_2.webp 2400w'), 'Original with its width');
     console.log('✓ Test 24: responsiveImage - cropped option');
     passed++;
 } catch (err) {

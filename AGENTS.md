@@ -115,13 +115,14 @@ Some older files are inconsistent; match the surrounding file rather than reform
   ```
   `lazyVideo` defaults to `autoplay loop muted playsinline`, no controls; the 4th arg is an
   **object** of overrides.
-- `responsiveImage` outputs a `<picture>` with WebP + JPG/PNG sources. Each `srcset` lists the
-  `-1080w` file (only if the original is wider) and the original with its real pixel width, plus
-  `sizes="100vw"`, so browsers pick the smallest file that's still sharp on that screen
-  (2x on retina when the original allows). Originals are never upscaled. GIFs output a plain
-  `<img>`. Dimensions are read from `_src/` at build time (`image-size`).
-  Pass `{ cropped: true }` as a 4th argument when `object-fit: cover` crops a wide image into a
-  narrow/tall box — browsers choose by width only and would otherwise pick the 1080w file.
+- `responsiveImage` outputs a `<picture>`: on screens ≤540px wide it serves the `-1080w` file
+  (only if the original is wider than 1080px); everywhere else the original. That keeps every image
+  at 2x or better whenever the original has the pixels, and never upscales. GIFs output a plain
+  `<img>`. Pass `{ cropped: true }` as a 4th argument to always serve the original.
+- **Layout guard:** the 1080w file is declared with an x-density of 1080/originalWidth so its
+  natural size equals the original's. Many flex rows here size items from their images' natural
+  size. Do **not** switch to `w` descriptors + `sizes`, add `sizes="auto"`, or add `width`/`height`
+  attributes — each of those changes page layout. Tests in `tests/shortcodes.test.js` guard this.
 
 ---
 

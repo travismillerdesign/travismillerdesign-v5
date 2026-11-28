@@ -7,7 +7,7 @@
 //
 // What It Does:
 // 1. Scans _src/assets/ recursively for JPG, PNG, WebP, AVIF images
-// 2. Generates two versions: 1080w + original size (the browser picks via srcset w-descriptors)
+// 2. Generates two versions: 1080w (served on screens ≤540px) + original size
 // 3. Converts to WebP format (better compression, ~30% smaller than JPEG)
 // 4. Preserves PNG transparency when needed
 // 5. Outputs to _site/assets/ maintaining folder structure
@@ -26,7 +26,7 @@
 // - <picture> uses WebP with JPG fallback for browser compatibility
 //
 // Performance Impact:
-// - 1080w versions are used wherever they're still sharp (phones, small grid cells)
+// - 1080w versions cut phone downloads while staying at 2x density
 // - WebP saves ~30% file size vs JPEG
 // - Progressive JPEGs load incrementally (better perceived performance)
 
