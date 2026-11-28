@@ -92,7 +92,7 @@ class P5MobileOptimizer {
     // ============================================
 
     getPerformanceSettings() {
-        const { isMobile, isChromeIOS, prefersReducedMotion, hasWebGL } = this.deviceInfo;
+        const { isMobile, prefersReducedMotion, hasWebGL } = this.deviceInfo;
 
         // Simplified: Mobile vs Desktop settings
         let settings;
@@ -135,7 +135,7 @@ class P5MobileOptimizer {
     // P5.JS CANVAS SETUP
     // ============================================
 
-    setupCanvas(p, containerId, options = {}) {
+    setupCanvas(p, containerId) {
         const container = document.getElementById(containerId);
         if (!container) {
             if (this.debugMode) {
@@ -176,7 +176,7 @@ class P5MobileOptimizer {
     // GRADIENT BUFFER OPTIMIZATION
     // ============================================
 
-    createOptimizedGradientBuffer(p, options = {}) {
+    createOptimizedGradientBuffer(p) {
         const { enableShaders, enableGradients } = this.performanceSettings;
 
         // Skip gradient buffers on low-end devices
@@ -271,7 +271,7 @@ class P5MobileOptimizer {
     // FPS MONITORING (OPTIONAL)
     // ============================================
 
-    createFPSMonitor(p) {
+    createFPSMonitor() {
         let frameCount = 0;
         let lastTime = performance.now();
         let fps = 60;

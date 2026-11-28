@@ -258,7 +258,7 @@ async function generateOptimizedPosters(sourcePath, outputDir, baseName) {
             formats: ['jpeg', 'webp'],
             outputDir: outputDir,
             useCache: false, // Always regenerate
-            filenameFormat: function (id, src, width, format, options) {
+            filenameFormat: function (id, src, width, format) {
                 // Poster images don't get width suffix
                 // Examples: video-name.jpg, video-name.webp
                 return `${baseName}.${format === 'jpeg' ? 'jpg' : format}`;

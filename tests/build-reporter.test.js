@@ -162,7 +162,7 @@ test('printSeparator: prints 60 equals signs', () => {
 test('printSectionHeader: prints title with separators', () => {
     startCapture();
     printSectionHeader('Test Header');
-    const output = stopCapture();
+    stopCapture();
 
     const text = getOutputText();
     assert(text.includes('Test Header'), 'Should include header title');

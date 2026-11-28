@@ -120,7 +120,7 @@ async function optimizeImages() {
                 // Examples:
                 //   image.jpg → image.jpg, image.webp (original)
                 //   image.jpg → image-1080w.jpg, image-1080w.webp (mobile)
-                filenameFormat: function (id, src, width, format, options) {
+                filenameFormat: function (id, src, width, format) {
                     const extension = path.extname(src);
                     const name = path.basename(src, extension);
 

@@ -168,7 +168,7 @@ async function validateAssets() {
     [...images, ...videos].forEach(file => {
         try {
             totalSize += fs.statSync(file).size;
-        } catch (err) {
+        } catch {
             // Skip if file can't be read
         }
     });
