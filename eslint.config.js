@@ -25,9 +25,10 @@ module.exports = [
                 fetch: 'readonly',
                 DOMParser: 'readonly',
                 performance: 'readonly',
+                requestAnimationFrame: 'readonly',
+                cancelAnimationFrame: 'readonly',
+                MutationObserver: 'readonly',
                 Buffer: 'readonly',
-                // P5.js globals (loaded from CDN)
-                p5: 'readonly',
                 // Node.js globals (for build scripts)
                 process: 'readonly',
                 __dirname: 'readonly',

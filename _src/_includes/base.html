@@ -55,9 +55,6 @@
   <meta name="geo.position" content="37.3861;-122.0839" />
   <meta name="ICBM" content="37.3861, -122.0839" />
 
-  <!-- Preconnect: Establishes early connection to CDN for faster P5.js loading -->
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
-
   <!-- Favicons -->
   <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -135,19 +132,7 @@
   <!-- 4. Page Transitions: SPA-like navigation with smooth fades -->
   <script src="/scripts/page-transitions.js"></script>
 
-  <!-- P5.js Creative Coding Library (v1.7.0 from CDN) -->
-  <!-- Used for animated background sketches on case study pages -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
-
-  <!-- 5. P5.js Mobile Optimizer (must load BEFORE case-study-animations.js) -->
-  <!-- Detects device capabilities and sets performance-appropriate settings -->
-  <script src="/scripts/p5-mobile-optimizer.js"></script>
-
-  <!-- 6. Case Study Animations: P5.js sketches with animated backgrounds -->
-  <!-- Depends on p5-mobile-optimizer.js being loaded first -->
-  <script src="/scripts/case-study-animations.js"></script>
-
-  <!-- 7. Keyboard Navigation: Arrow key navigation between sections -->
+  <!-- 5. Keyboard Navigation: Arrow key navigation between sections -->
   <script src="/scripts/case-study-navigation.js"></script>
 </body>
 </html>

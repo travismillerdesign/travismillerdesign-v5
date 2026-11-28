@@ -7,7 +7,7 @@
 //
 // What It Does:
 // 1. Scans _src/assets/ recursively for JPG, PNG, WebP, AVIF images
-// 2. Generates two versions: 1080w (mobile) + original size (desktop/retina)
+// 2. Generates two versions: 1300w (served on phones, ≤433px screens) + original size
 // 3. Converts to WebP format (better compression, ~30% smaller than JPEG)
 // 4. Preserves PNG transparency when needed
 // 5. Outputs to _site/assets/ maintaining folder structure
@@ -19,14 +19,14 @@
 //
 // File Naming:
 // - Original size: image.jpg, image.webp
-// - Mobile size: image-1080w.jpg, image-1080w.webp
+// - Phone size: image-1300w.jpg, image-1300w.webp
 //
 // Used With:
 // - _src/_includes/shortcodes.js responsiveImage() generates <picture> elements
 // - <picture> uses WebP with JPG fallback for browser compatibility
 //
 // Performance Impact:
-// - 1080w versions load ~50% faster on mobile
+// - 1300w versions cut phone downloads while staying at native 3x density
 // - WebP saves ~30% file size vs JPEG
 // - Progressive JPEGs load incrementally (better perceived performance)
 
@@ -35,6 +35,9 @@ const path = require('path');
 const fs = require('fs');
 const { validateDirectory, validateImageFile, findAllImages, getFileSize } = require('./lib/asset-validator');
 const { createProgressTracker, printSummary } = require('./lib/build-reporter');
+
+// Width of the phone-size variant. Must match PHONE_WIDTH in _src/_includes/shortcodes.js.
+const PHONE_WIDTH = 1300;
 
 async function optimizeImages() {
     const sourceDir = './_src/assets';
@@ -108,9 +111,9 @@ async function optimizeImages() {
             // Generate optimized image versions using @11ty/eleventy-img
             const metadata = await Image(imagePath, {
                 // Widths to generate:
-                // - 1080: Mobile/small screens (1080px wide)
+                // - 1300: Phones (430px-wide screen × 3x density ≈ 1290px)
                 // - null: Original size for desktop/retina displays
-                widths: [1080, null],
+                widths: [PHONE_WIDTH, null],
 
                 formats: formats, // Output formats (WebP + fallback)
                 outputDir: outputPath, // Preserve folder structure in _site/assets
@@ -119,14 +122,14 @@ async function optimizeImages() {
                 // Custom filename generator
                 // Examples:
                 //   image.jpg → image.jpg, image.webp (original)
-                //   image.jpg → image-1080w.jpg, image-1080w.webp (mobile)
-                filenameFormat: function (id, src, width, format, options) {
+                //   image.jpg → image-1300w.jpg, image-1300w.webp (phones)
+                filenameFormat: function (id, src, width, format) {
                     const extension = path.extname(src);
                     const name = path.basename(src, extension);
 
-                    if (width === 1080) {
-                        // Mobile version: add -1080w suffix
-                        return `${name}-1080w.${format === 'jpeg' ? 'jpg' : format}`;
+                    if (width === PHONE_WIDTH) {
+                        // Phone version: add -1300w suffix
+                        return `${name}-${PHONE_WIDTH}w.${format === 'jpeg' ? 'jpg' : format}`;
                     } else {
                         // Original size: no suffix
                         return `${name}.${format === 'jpeg' ? 'jpg' : format}`;
@@ -146,20 +149,21 @@ async function optimizeImages() {
                 },
             });
 
-            // Edge case: If source image is exactly 1080px wide, eleventy-img only generates
-            // the -1080w version. We need to create the base version (without suffix) as well
-            // for the responsive image shortcode to work correctly.
-
-            // Check if base version exists for each format
+            // The responsiveImage shortcode references both name.ext and name-1300w.ext,
+            // so make sure both exist for every format:
+            // - Source exactly 1300px wide: eleventy-img only writes -1300w → copy it to the base name
+            // - Source narrower than 1300px: eleventy-img never upscales, so only the base exists
+            //   → copy it to -1300w (phones simply get the original)
             for (const format of formats) {
                 const formatExtension = format === 'jpeg' ? 'jpg' : format;
                 const baseName = path.basename(imagePath, path.extname(imagePath));
                 const baseFile = path.join(outputPath, `${baseName}.${formatExtension}`);
-                const widthFile = path.join(outputPath, `${baseName}-1080w.${formatExtension}`);
+                const widthFile = path.join(outputPath, `${baseName}-${PHONE_WIDTH}w.${formatExtension}`);
 
-                // If base file doesn't exist but width file does, copy it
                 if (!fs.existsSync(baseFile) && fs.existsSync(widthFile)) {
                     fs.copyFileSync(widthFile, baseFile);
+                } else if (fs.existsSync(baseFile) && !fs.existsSync(widthFile)) {
+                    fs.copyFileSync(baseFile, widthFile);
                 }
             }
 

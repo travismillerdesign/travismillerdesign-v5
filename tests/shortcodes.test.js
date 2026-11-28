@@ -247,7 +247,7 @@ try {
 try {
     const result = responsiveImage('/assets/test.jpg', 'Test');
     const sourceCount = (result.match(/<source/g) || []).length;
-    assert.strictEqual(sourceCount, 2, 'Should have exactly 2 source elements');
+    assert.strictEqual(sourceCount, 2, 'Should have 2 source elements (WebP + fallback)');
     console.log('✓ Test 18: responsiveImage - multiple source formats');
     passed++;
 } catch (err) {
@@ -271,11 +271,69 @@ try {
 try {
     const result = responsiveImage('/assets/test.jpg', 'Test');
     assert(result.includes('type="image/webp"'), 'Should specify WebP type');
-    assert(result.includes('type="image/jpg"'), 'Should specify JPG type');
+    assert(result.includes('type="image/jpeg"'), 'Should use the valid image/jpeg MIME type');
+    assert(!result.includes('type="image/jpg"'), 'image/jpg is not a valid MIME type');
     console.log('✓ Test 20: responsiveImage - type specifications');
     passed++;
 } catch (err) {
     console.error('✗ Test 20 failed:', err.message);
+    failed++;
+}
+
+// Test 21: responsiveImage - phone 1300w sources with layout-preserving density
+try {
+    // Uses a real asset (2400px wide) so the shortcode can read the original's pixel width
+    const result = responsiveImage('/assets/brand/vesca/vesca_packaging_retail_2.jpg', 'Test');
+    const base = '/assets/brand/vesca/vesca_packaging_retail_2';
+    const media = 'media="(max-width: 433px)"';
+    assert(result.includes(`${media} srcset="${base}-1300w.webp 0.5417x" type="image/webp"`), 'Phone WebP at 1300/2400 density');
+    assert(result.includes(`${media} srcset="${base}-1300w.jpg 0.5417x" type="image/jpeg"`), 'Phone JPG at 1300/2400 density');
+    assert(result.includes(`<source srcset="${base}.webp" type="image/webp">`), 'Full-size WebP for everything else');
+    assert(result.includes(`src="${base}.jpg"`), '<img> fallback is the original');
+    // These change layout on this site — guard against reintroducing them
+    assert(!result.includes('sizes='), 'No sizes attribute');
+    assert(!/ \d+w[",]/.test(result), 'No w-descriptors');
+    assert(!/<img[^>]* width=/.test(result), 'No width attribute');
+    console.log('✓ Test 21: responsiveImage - small-screen sources');
+    passed++;
+} catch (err) {
+    console.error('✗ Test 21 failed:', err.message);
+    failed++;
+}
+
+// Test 22: responsiveImage - original ≤1300px wide gets no phone source (never upscale)
+try {
+    const result = responsiveImage('/assets/google/google_beam_overview.jpg', 'Test');
+    assert(!result.includes('-1300w'), 'Should not offer a 1300w file for a 1006px original');
+    assert.strictEqual((result.match(/<source/g) || []).length, 2, 'Only WebP + JPG originals');
+    console.log('✓ Test 22: responsiveImage - no upscaled candidate');
+    passed++;
+} catch (err) {
+    console.error('✗ Test 22 failed:', err.message);
+    failed++;
+}
+
+// Test 23: responsiveImage - unknown dimensions fall back to the originals only
+try {
+    const result = responsiveImage('/assets/test.png', 'Test');
+    assert(result.includes('srcset="/assets/test.webp" type="image/webp"'), 'Plain WebP srcset');
+    assert(result.includes('srcset="/assets/test.png" type="image/png"'), 'Plain PNG srcset');
+    assert(!result.includes('-1300w'), 'No phone file without known width');
+    console.log('✓ Test 23: responsiveImage - unknown dimensions fallback');
+    passed++;
+} catch (err) {
+    console.error('✗ Test 23 failed:', err.message);
+    failed++;
+}
+
+// Test 24: responsiveImage - { cropped: true } always serves the original
+try {
+    const result = responsiveImage('/assets/brand/vesca/vesca_packaging_retail_2.jpg', 'Test', 'fillImage', { cropped: true });
+    assert(!result.includes('-1300w'), 'Cropped images should not offer the phone file');
+    console.log('✓ Test 24: responsiveImage - cropped option');
+    passed++;
+} catch (err) {
+    console.error('✗ Test 24 failed:', err.message);
     failed++;
 }
 

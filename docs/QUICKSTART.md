@@ -50,20 +50,21 @@ npm run lint:fix       # Auto-fix linting issues
 
 ### Asset Optimization
 ```bash
-npm run optimize:images  # Convert images to WebP + responsive sizes
-npm run optimize:videos  # Convert videos to WebM + generate posters
+npm run preprocess:videos # Generate WebM + posters in _src/assets (run when videos change, then commit)
+npm run optimize:images  # Convert images to WebP (runs automatically in build)
+npm run optimize:videos  # Generate video posters (runs automatically in build)
 npm run validate:assets  # Check assets for errors before build
 ```
 
 ### Advanced Development
 ```bash
-npm run serve:full      # Dev server with full optimization (slower start)
+npm run serve:full      # Alias of `serve`
 npm run serve:verbose   # Dev server with detailed logging
 ```
 
-**First time setup:** Run `bash setup-hooks.sh` to enable pre-commit testing.
+**Pre-commit testing** is enabled automatically by `npm install`. If it isn't running, use `bash setup-hooks.sh`.
 
-**Note:** See DECISIONS.md for explanations of architectural choices.
+**Note:** See [DECISIONS.md](DECISIONS.md) for explanations of architectural choices.
 
 ---
 
@@ -81,7 +82,7 @@ npm run new:case-study my-project "My Project Name" "Short description of the pr
 This automatically creates:
 - `_src/work/my-project.html` with proper structure
 - `_src/assets/my-project/` folder for images/videos
-- README with next steps
+- A placeholder README in the assets folder
 
 **Manual Method (Alternative):**
 
@@ -108,7 +109,7 @@ This automatically creates:
 
 1. Add images to `_src/assets/my-new-project/`
 2. Edit the HTML file to customize content
-3. Add the project to homepage (`_src/index.html`) and work page (`_src/work.html`)
+3. Add the project card to `_src/_data/projects.js` (shows on the homepage and in the case-study "Selected work" list)
 4. Run `npm run serve` to preview
 
 ### ✅ Adding Images to a Project
@@ -130,11 +131,11 @@ This automatically creates:
    ```
 
 3. **Build will auto-optimize:**
-   - Converts to WebP (30% smaller)
-   - Creates mobile size (1080w)
-   - Generates `<picture>` element with fallbacks
+   - Converts to WebP (~30% smaller)
+   - Creates a 1300px version served to phones (full 3x sharpness there)
+   - Generates a `<picture>` element with WebP + original fallback
 
-**Supported formats:** `.jpg`, `.png`, `.webp`, `.avif`, `.gif`
+**Supported formats:** `.jpg`, `.png`, `.gif` (GIFs are copied as-is)
 
 ### ✅ Adding Videos to a Project
 
@@ -151,12 +152,14 @@ This automatically creates:
    {% lazyVideo "/assets/my-project/my-video.mp4", "Description of video", "optional-css-class" %}
    ```
 
-3. **Build will auto-optimize:**
-   - Converts to WebM (30-50% smaller)
-   - Extracts poster image (first frame)
-   - Lazy loads (only plays when visible)
-
-**Important:** Only add `.mp4` files. WebM is generated automatically.
+3. **Generate the WebM version locally and commit it:**
+   ```bash
+   npm run preprocess:videos   # requires FFmpeg (brew install ffmpeg)
+   git add _src/assets/my-project/
+   ```
+   This creates a `.webm` and a `.webp` poster next to the MP4. Vercel can't run FFmpeg, so these
+   must be committed.
+   Videos lazy load and only play when visible. Details: [VIDEO_WORKFLOW.md](VIDEO_WORKFLOW.md).
 
 ### ✅ Updating Existing Project Content
 
@@ -178,11 +181,13 @@ This automatically creates:
    - Changes auto-reload in browser (if `npm run serve` is running)
    - No need to restart the server
 
-### ✅ Updating Homepage or Work Page
+### ✅ Updating the Project Lists
 
-**Files:**
-- Homepage: `_src/index.html`
-- Work collection: `_src/work.html`
+**File:** `_src/_data/projects.js`
+
+One entry per project. It drives both the homepage cards and the "Selected work" list at the
+bottom of each case study. Each entry has separate `home` and `worklist` copy, since the two
+places use different descriptions. Reorder entries to reorder the cards.
 
 **Edit and save** - changes will auto-reload.
 
@@ -295,7 +300,7 @@ _src/
    - Use MP4 (H.264)
    - Recommended: 1920x1080 or 1280x720
    - Keep under 50MB if possible
-   - Let the build convert to WebM
+   - Run `npm run preprocess:videos` to create the WebM, then commit it
 
 ### 4. **Keyboard Shortcuts (While Editing)**
    - `Ctrl+C` in terminal to stop dev server
@@ -316,7 +321,7 @@ _src/
 # Kill the process using port 8080
 pkill -f "eleventy"
 
-# Or use a different port (edit .eleventy.js, line 85)
+# Or use a different port (edit `port` in setServerOptions in .eleventy.js)
 # Then restart: npm run serve
 ```
 
@@ -365,6 +370,19 @@ Before pushing to production:
 
 ---
 
+## 🧹 Cleaning Up Old AI-Agent Branches
+
+AI coding agents (Claude Code, etc.) push work to branches like `claude/<description>`. Once their
+PRs are merged or abandoned, delete them:
+
+```bash
+git fetch --prune origin
+git branch -r | grep 'origin/claude/'                     # review the list first
+git branch -r | grep 'origin/claude/' | sed 's|origin/||' | xargs -n1 git push origin --delete
+```
+
+---
+
 ## 🔗 Quick Reference
 
 ### Essential Commands
@@ -377,7 +395,7 @@ npm run serve:verbose  # Debug mode (shows details)
 ### Key Files
 ```
 _src/index.html                   # Homepage
-_src/work.html                    # Work collection page
+_src/_data/projects.js            # Project cards (homepage + case study pages)
 _src/work/[project].html          # Individual case studies
 _src/_includes/base.html          # Site-wide template
 _src/styles/project.scss          # Main CSS entry point
@@ -410,7 +428,7 @@ description: "SEO description of the project"
 4. Create `_src/assets/new-project/` folder
 5. Add images/videos to assets folder
 6. Edit `new-project.html` with your content
-7. Add project card to `_src/index.html` and `_src/work.html`
+7. Add the project card to `_src/_data/projects.js`
 8. Check in browser (auto-reloads)
 9. `git add .`
 10. `git commit -m "Add new project"`
@@ -419,6 +437,6 @@ description: "SEO description of the project"
 
 ---
 
-**Need more details?** Check `README.md` for full documentation.
+**Need more details?** Check the [README](../README.md) and the other guides in `docs/`.
 
 **Questions?** Check the inline comments in the code files - they explain how everything works.

@@ -19,7 +19,7 @@
 //
 // Production Build (npm run build):
 // - Generates optimized static site in _site/
-// - Image/video optimization happens after Eleventy build completes
+// - Image/video optimization (optimize-images.js, optimize-videos.js) runs after Eleventy
 
 const rssPlugin = require('@11ty/eleventy-plugin-rss');
 const htmlMinifier = require('html-minifier-terser');
@@ -42,8 +42,8 @@ module.exports = function (eleventyConfig) {
     // ========================================
     // TEMPLATE ENGINE SETTINGS
     // ========================================
-    // Configure Liquid template engine options (Eleventy default)
-    // Note: We actually use Nunjucks (see htmlTemplateEngine below)
+    // Liquid options only apply to .liquid templates (none currently exist).
+    // .html and .md files are rendered with Nunjucks — see htmlTemplateEngine below.
     eleventyConfig.setLiquidOptions({
         dynamicPartials: false,
         strictFilters: false, // Prevents build errors from undefined filters

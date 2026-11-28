@@ -10,7 +10,7 @@
             },
             "problemMatcher": [],
             "label": "npm: serve:full",
-            "detail": "Full dev mode with optimized assets and live reload"
+            "detail": "Alias of serve: compile Sass, then watch with live reload"
         },
         {
             "type": "npm",

@@ -274,7 +274,7 @@ function runTests() {
         testFiles.forEach(file => {
             try {
                 if (fs.existsSync(file)) fs.unlinkSync(file);
-            } catch (err) {}
+            } catch {}
         });
         testFiles = [];
 
@@ -316,7 +316,7 @@ function runTests() {
         testFiles.forEach(file => {
             try {
                 if (fs.existsSync(file)) fs.unlinkSync(file);
-            } catch (err) {}
+            } catch {}
         });
         testFiles = [];
 
