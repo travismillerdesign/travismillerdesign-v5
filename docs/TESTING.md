@@ -21,7 +21,7 @@ Set `VERBOSE=1` on build scripts (e.g. `VERBOSE=1 npm run build`) for stack trac
 | Suite | File | Covers |
 |---|---|---|
 | Asset Validator | `tests/asset-validator.test.js` | File existence, size formatting, image/video extension + empty/oversize checks, recursive discovery |
-| Shortcodes | `tests/shortcodes.test.js` | `responsiveImage` and `lazyVideo` output: sources, MIME types, GIF handling, path normalization, defaults/overrides, missing alt/aria warnings |
+| Shortcodes | `tests/shortcodes.test.js` | `responsiveImage` and `lazyVideo` output: mobile/desktop sources, MIME types, GIF handling, path normalization, defaults/overrides, missing alt/aria warnings |
 | PostCSS dvh | `tests/postcss-dvh.test.js` | `vh`/`vw` fallback is inserted before each modern viewport unit declaration |
 | Build Reporter | `tests/build-reporter.test.js` | Progress tracker and summary output used by the build scripts |
 

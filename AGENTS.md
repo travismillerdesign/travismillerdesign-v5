@@ -114,8 +114,9 @@ Some older files are inconsistent; match the surrounding file rather than reform
   ```
   `lazyVideo` defaults to `autoplay loop muted playsinline`, no controls; the 4th arg is an
   **object** of overrides.
-- `responsiveImage` outputs a `<picture>` with a WebP source + original fallback. GIFs output a plain
-  `<img>`. (The `-1080w` files from `optimize-images.js` are not currently referenced in markup.)
+- `responsiveImage` outputs a `<picture>`: `-1080w` WebP/fallback sources for viewports under
+  1080px (`$bp_sm`), then full-size WebP/fallback. GIFs output a plain `<img>`.
+  `optimize-images.js` guarantees every referenced `-1080w` file exists.
 
 ---
 

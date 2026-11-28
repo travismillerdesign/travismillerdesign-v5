@@ -7,7 +7,7 @@
 //
 // What It Does:
 // 1. Scans _src/assets/ recursively for JPG, PNG, WebP, AVIF images
-// 2. Generates two versions: 1080w (mobile) + original size (desktop/retina)
+// 2. Generates two versions: 1080w (viewports < 1080px) + original size (desktop/retina)
 // 3. Converts to WebP format (better compression, ~30% smaller than JPEG)
 // 4. Preserves PNG transparency when needed
 // 5. Outputs to _site/assets/ maintaining folder structure
@@ -146,20 +146,21 @@ async function optimizeImages() {
                 },
             });
 
-            // Edge case: If source image is exactly 1080px wide, eleventy-img only generates
-            // the -1080w version. We need to create the base version (without suffix) as well
-            // for the responsive image shortcode to work correctly.
-
-            // Check if base version exists for each format
+            // The responsiveImage shortcode always references both name.ext and name-1080w.ext,
+            // so make sure both exist for every format:
+            // - Source exactly 1080px wide: eleventy-img only writes -1080w → copy it to the base name
+            // - Source narrower than 1080px: eleventy-img never upscales, so only the base exists
+            //   → copy it to -1080w (mobile simply gets the original)
             for (const format of formats) {
                 const formatExtension = format === 'jpeg' ? 'jpg' : format;
                 const baseName = path.basename(imagePath, path.extname(imagePath));
                 const baseFile = path.join(outputPath, `${baseName}.${formatExtension}`);
                 const widthFile = path.join(outputPath, `${baseName}-1080w.${formatExtension}`);
 
-                // If base file doesn't exist but width file does, copy it
                 if (!fs.existsSync(baseFile) && fs.existsSync(widthFile)) {
                     fs.copyFileSync(widthFile, baseFile);
+                } else if (fs.existsSync(baseFile) && !fs.existsSync(widthFile)) {
+                    fs.copyFileSync(baseFile, widthFile);
                 }
             }
 

@@ -132,6 +132,7 @@ This automatically creates:
 
 3. **Build will auto-optimize:**
    - Converts to WebP (~30% smaller)
+   - Creates a 1080px version for phones/tablets
    - Generates a `<picture>` element with WebP + original fallback
 
 **Supported formats:** `.jpg`, `.png`, `.gif` (GIFs are copied as-is)

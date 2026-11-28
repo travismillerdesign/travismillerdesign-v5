@@ -247,7 +247,7 @@ try {
 try {
     const result = responsiveImage('/assets/test.jpg', 'Test');
     const sourceCount = (result.match(/<source/g) || []).length;
-    assert.strictEqual(sourceCount, 2, 'Should have exactly 2 source elements');
+    assert.strictEqual(sourceCount, 4, 'Should have 4 source elements (mobile + desktop, WebP + fallback)');
     console.log('✓ Test 18: responsiveImage - multiple source formats');
     passed++;
 } catch (err) {
@@ -271,11 +271,38 @@ try {
 try {
     const result = responsiveImage('/assets/test.jpg', 'Test');
     assert(result.includes('type="image/webp"'), 'Should specify WebP type');
-    assert(result.includes('type="image/jpg"'), 'Should specify JPG type');
+    assert(result.includes('type="image/jpeg"'), 'Should use the valid image/jpeg MIME type');
+    assert(!result.includes('type="image/jpg"'), 'image/jpg is not a valid MIME type');
     console.log('✓ Test 20: responsiveImage - type specifications');
     passed++;
 } catch (err) {
     console.error('✗ Test 20 failed:', err.message);
+    failed++;
+}
+
+// Test 21: responsiveImage - mobile (1080w) sources
+try {
+    const result = responsiveImage('/assets/test.jpg', 'Test');
+    const media = 'media="(max-width: 1079px)"';
+    assert(result.includes(`${media} srcset="/assets/test-1080w.webp" type="image/webp"`), 'Mobile WebP source');
+    assert(result.includes(`${media} srcset="/assets/test-1080w.jpg" type="image/jpeg"`), 'Mobile JPG source');
+    assert(result.indexOf('-1080w') < result.indexOf('srcset="/assets/test.webp"'), 'Mobile sources must come first');
+    assert(result.includes('src="/assets/test.jpg"'), '<img> fallback should be full size');
+    console.log('✓ Test 21: responsiveImage - mobile sources');
+    passed++;
+} catch (err) {
+    console.error('✗ Test 21 failed:', err.message);
+    failed++;
+}
+
+// Test 22: responsiveImage - PNG mobile sources keep PNG
+try {
+    const result = responsiveImage('/assets/test.png', 'Test');
+    assert(result.includes('srcset="/assets/test-1080w.png" type="image/png"'), 'Mobile PNG source');
+    console.log('✓ Test 22: responsiveImage - PNG mobile sources');
+    passed++;
+} catch (err) {
+    console.error('✗ Test 22 failed:', err.message);
     failed++;
 }
 
