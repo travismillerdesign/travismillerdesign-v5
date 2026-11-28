@@ -55,10 +55,10 @@ module.exports = function (eleventyConfig) {
     // Output:
     //   <picture>
     //     <source srcset="/assets/image-1080w.webp 1080w, /assets/image.webp 2400w"
-    //             sizes="auto, 100vw" type="image/webp">
+    //             sizes="100vw" type="image/webp">
     //     <source srcset="/assets/image-1080w.jpg 1080w, /assets/image.jpg 2400w"
-    //             sizes="auto, 100vw" type="image/jpeg">
-    //     <img src="/assets/image.jpg" alt="..." loading="lazy" sizes="auto, 100vw" />
+    //             sizes="100vw" type="image/jpeg">
+    //     <img src="/assets/image.jpg" alt="..." loading="lazy" sizes="100vw" />
     //   </picture>
     //
     // Browser Behavior:
@@ -141,9 +141,11 @@ module.exports = function (eleventyConfig) {
             return candidates.join(', ');
         };
 
-        // sizes="auto" lets the browser use the image's real layout width (lazy images only);
-        // browsers without support fall back to 100vw, which errs on the side of sharpness.
-        const sizesAttr = dims ? ' sizes="auto, 100vw"' : '';
+        // sizes="100vw": the browser assumes the image may be as wide as the viewport, so it always
+        // errs on the side of sharpness. Do NOT use sizes="auto" — browsers then lay the image out
+        // at a 300x150 placeholder size (contain-intrinsic-size), which collapses any image whose
+        // height comes from its aspect ratio and changes the page layout.
+        const sizesAttr = dims ? ' sizes="100vw"' : '';
         const desktopImg = `/${nameWithoutExt}${outputExt}`;
 
         // Browser uses the first <source> whose type it supports (WebP first)

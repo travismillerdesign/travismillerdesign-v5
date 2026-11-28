@@ -287,7 +287,10 @@ try {
     const base = '/assets/brand/vesca/vesca_packaging_retail_2';
     assert(result.includes(`srcset="${base}-1080w.webp 1080w, ${base}.webp 2400w"`), 'WebP srcset with 1080w + original width');
     assert(result.includes(`srcset="${base}-1080w.jpg 1080w, ${base}.jpg 2400w"`), 'JPG srcset with 1080w + original width');
-    assert(result.includes('sizes="auto, 100vw"'), 'Should include sizes');
+    assert(result.includes('sizes="100vw"'), 'Should include sizes');
+    // sizes="auto" makes browsers lay the image out at 300x150 (contain-intrinsic-size), which
+    // collapses images whose height comes from their aspect ratio. Never use it here.
+    assert(!result.includes('auto'), 'Must not use sizes="auto" (changes layout)');
     assert(result.includes(`src="${base}.jpg"`), '<img> fallback should be full size');
     assert(!result.includes('media='), 'No viewport media queries');
     console.log('✓ Test 21: responsiveImage - width-descriptor srcset');
