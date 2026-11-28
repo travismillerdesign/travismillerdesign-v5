@@ -58,7 +58,7 @@ _site/                   Build output — gitignored, never edit
 lib/                     Shared helpers for build scripts (asset-validator, build-reporter)
 tests/                   Test suites + run-all-tests.js
 hooks/pre-commit         Runs npm test; enabled automatically by `npm install` (install-hooks.js)
-docs/                    Human docs: QUICKSTART, DECISIONS, TESTING, VIDEO_WORKFLOW, IMAGE_REEXPORT
+docs/                    Human docs: QUICKSTART, DECISIONS, TESTING, VIDEO_WORKFLOW
 *.js (root)              Build/tooling scripts (optimize-*, preprocess-videos, validate-assets, minify-js, ...)
 ```
 
