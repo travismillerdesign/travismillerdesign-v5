@@ -1,8 +1,8 @@
 # AGENTS.md — travismillerdesign-v5
 
-Instructions for AI coding agents (Claude Code, Gemini / Antigravity, Codex, Cursor, etc.) working in
-this repo. This is the **single source of truth** for agent instructions — `CLAUDE.md` and
-`GEMINI.md` just point here. Edit this file, not those.
+Instructions for AI coding agents (Gemini / Antigravity, Codex, Cursor, etc.) working in
+this repo. This is the **single source of truth** for agent instructions — `GEMINI.md` just
+points here. Edit this file, not `GEMINI.md`.
 
 Human-facing docs: [`README.md`](README.md) (overview) and [`docs/`](docs/) (workflows, decisions).
 
@@ -141,6 +141,24 @@ Some older files are inconsistent; match the surrounding file rather than reform
 
 **Change site-wide markup** → `_src/_includes/base.html` (head, meta, script tags), `nav.html`,
 `footer.html`.
+
+---
+
+## Deploying
+
+`main` auto-deploys to production on Vercel (`https://travismillerdesign.com`). Changes follow this
+flow:
+
+1. **Branch** — Work on a feature branch off `main` (never push changes straight to `main`).
+2. **Draft PR (`/ship`)** — Run `npm test`, `npm run lint`, and `npm run build`, commit, push, and
+   open a **draft PR** against `main`.
+3. **Vercel preview** — Wait for the `vercel[bot]` preview link on the PR for review.
+4. **Merge (`/deploy`)** — Only on the owner's explicit say-so, confirm checks pass, mark the PR
+   ready, and merge to `main`.
+5. **Production** — Merging to `main` triggers the production deploy (use `/deploy-status` and
+   `/rollback` if the Vercel CLI is installed and linked).
+
+**Agents must never merge a PR or roll back production without explicit approval from the owner.**
 
 ---
 

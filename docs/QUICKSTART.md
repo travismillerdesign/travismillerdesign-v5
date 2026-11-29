@@ -232,18 +232,21 @@ Add directly in the HTML file:
 
 ### To Production (Vercel)
 
-**Method 1: Via Git (Automatic)**
+**Method 1: Via Branch & Pull Request (Recommended)**
 ```bash
-# 1. Stage your changes
-git add .
+# 1. Create a branch off main
+git checkout -b my-update
 
-# 2. Commit with a message
+# 2. Stage and commit your changes
+git add .
 git commit -m "Add new project: My Project Name"
 
-# 3. Push to main branch
-git push origin main
+# 3. Push the branch and open a draft PR (or run /ship in Antigravity)
+git push -u origin my-update
+gh pr create --draft --base main
 
-# Vercel auto-deploys from main branch
+# 4. Review the Vercel preview link posted on the PR, then merge to main (or run /deploy)
+# Vercel auto-deploys from main
 # ✅ Live in ~2 minutes
 ```
 
@@ -430,10 +433,12 @@ description: "SEO description of the project"
 6. Edit `new-project.html` with your content
 7. Add the project card to `_src/_data/projects.js`
 8. Check in browser (auto-reloads)
-9. `git add .`
-10. `git commit -m "Add new project"`
-11. `git push origin main`
-12. ✅ Live on Vercel in 2 minutes
+9. `git checkout -b my-new-project`
+10. `git add .`
+11. `git commit -m "Add new project"`
+12. `git push -u origin my-new-project` and open a draft PR (or run `/ship`)
+13. Review the Vercel preview link, then merge to `main` (`/deploy`)
+14. ✅ Live on Vercel in ~2 minutes
 
 ---
 
