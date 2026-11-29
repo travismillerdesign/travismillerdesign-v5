@@ -125,14 +125,13 @@ This document records key architectural and technical decisions for this project
 
 ## Why AGENTS.md as the single source of agent instructions?
 
-**Decision:** Keep all AI-agent guidance in `AGENTS.md`; `CLAUDE.md` and `GEMINI.md` are thin pointers to it
+**Decision:** Keep all AI-agent guidance in `AGENTS.md`, with `GEMINI.md` as a thin pointer to it
 
 **Reasoning:**
-- The project is worked on with more than one AI tool (Claude Code, Gemini in Antigravity, others)
 - `AGENTS.md` is the cross-tool convention; Antigravity, Codex, Cursor and others read it natively
-- Claude Code reads `CLAUDE.md`, which imports `AGENTS.md` via `@AGENTS.md`
+- `GEMINI.md` points to `AGENTS.md` so Gemini/Antigravity discovers it under either filename
 - One file means instructions can't drift out of sync between tools
-- Shared Claude permissions live in `.claude/settings.json`; personal `*.local.json` files are gitignored
+- (Previously `CLAUDE.md` and `.claude/settings.json` existed for Claude Code, and were removed after moving to Antigravity)
 
 **Date:** 2026-11-28
 

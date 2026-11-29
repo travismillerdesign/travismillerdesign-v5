@@ -11,6 +11,7 @@ npm run test:validator   # lib/asset-validator.js
 npm run test:shortcodes  # _src/_includes/shortcodes.js
 npm run test:postcss     # dvh/svh/lvh fallback plugin in postcss.config.js
 npm run test:reporter    # lib/build-reporter.js
+npm run check:layout     # Headless Chrome layout diff vs main (tests/layout-check.js)
 npm run lint             # ESLint (separate from npm test)
 ```
 
@@ -24,6 +25,7 @@ Set `VERBOSE=1` on build scripts (e.g. `VERBOSE=1 npm run build`) for stack trac
 | Shortcodes | `tests/shortcodes.test.js` | `responsiveImage` and `lazyVideo` output: mobile/desktop sources, MIME types, GIF handling, path normalization, defaults/overrides, missing alt/aria warnings |
 | PostCSS dvh | `tests/postcss-dvh.test.js` | `vh`/`vw` fallback is inserted before each modern viewport unit declaration |
 | Build Reporter | `tests/build-reporter.test.js` | Progress tracker and summary output used by the build scripts |
+| Layout Check | `tests/layout-check.js` | Compares built page heights and `<img>` positions/sizes against `main` in headless Chrome (`npm run check:layout`) |
 
 ## Asset validation
 

@@ -94,9 +94,9 @@ e.g. `{ controls: true, autoplay: false }`.
 | [docs/VIDEO_WORKFLOW.md](docs/VIDEO_WORKFLOW.md) | Adding / re-encoding videos |
 | [docs/TESTING.md](docs/TESTING.md) | Test suites and asset validation |
 | [docs/DECISIONS.md](docs/DECISIONS.md) | Why things are built the way they are |
-| [AGENTS.md](AGENTS.md) | Instructions for AI coding agents (Claude, Gemini/Antigravity, Codex, Cursor) |
+| [AGENTS.md](AGENTS.md) | Instructions for AI coding agents (Gemini/Antigravity, Codex, Cursor) |
 
-`CLAUDE.md` and `GEMINI.md` are thin pointers to `AGENTS.md` so each tool finds it automatically.
+`GEMINI.md` is a thin pointer to `AGENTS.md` so Antigravity finds it automatically.
 
 ---
 

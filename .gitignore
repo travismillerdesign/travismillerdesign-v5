@@ -12,11 +12,9 @@ npm_output.log
 _src/styles/project.css
 _src/styles/project.css.map
 
-# Environment variables
-.env
-
 # OS files
 .DS_Store
 
-# Personal (per-machine) agent settings — shared settings live in .claude/settings.json
-.claude/settings.local.json
+# Vercel & local environment files
+.vercel
+.env*
